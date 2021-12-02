@@ -1,4 +1,9 @@
 
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
+
 // Perf: Optimize component with React.memo and useMemo
 const OptimizedComponent = React.memo<ComponentProps>(({ data, onAction }) => {
   const processedData = useMemo(() => {
