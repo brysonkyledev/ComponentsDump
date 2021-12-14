@@ -35,6 +35,11 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     onAction(id);
 
 // Refactor: Extract custom hook for complex logic
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
 const useDataManager = (initialData: Data[]) => {
   const [data, setData] = useState(initialData);
   const [loading, setLoading] = useState(false);
