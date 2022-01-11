@@ -3,6 +3,11 @@ export const validateEmail = (email: string): boolean => {{
     return emailRegex.test(email);
 }};
 
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
 export const validatePassword = (password: string): {{
     isValid: boolean;
     errors: string[];
