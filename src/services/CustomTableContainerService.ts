@@ -3,6 +3,18 @@ export const validateEmail = (email: string): boolean => {{
     return emailRegex.test(email);
 }};
 
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
+
 
 // Fix: Optimize re-renders with proper dependencies
 const memoizedValue = useMemo(() => {
