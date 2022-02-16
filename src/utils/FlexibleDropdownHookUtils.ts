@@ -22,6 +22,13 @@ export const useResponsiveMenuElement = (delay: number = 1000) => {
         return () => {
             if (timeoutRef.current) {
 
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
+
 // Arch: Implement observer pattern with TypeScript
 interface Observer<T> {
   update(data: T): void;
