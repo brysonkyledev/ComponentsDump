@@ -19,6 +19,18 @@ const handleSubmit = async () => {
 // Fix: Optimize re-renders with proper dependencies
 const memoizedValue = useMemo(() => {
   return expensiveCalculation(data);
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
 }, [data.id, data.timestamp]);
 export const validatePassword = (password: string): {{
     isValid: boolean;
