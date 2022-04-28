@@ -231,6 +231,11 @@ class ApiDataRepository implements DataRepository {
     return response.data.map(this.transformResponse);
   }
   
+
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
   private transformResponse(response: any): Data {
     return {
       id: response.id,
