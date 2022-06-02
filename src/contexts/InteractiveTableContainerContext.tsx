@@ -23,6 +23,13 @@ const useDataManager = (initialData: Data[]) => {
       const result = await api.updateData(updates);
       setData(result);
     } catch (err) {
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
       setError(err.message);
     } finally {
       setLoading(false);
