@@ -28,3 +28,10 @@ export const useResponsiveButtonView = (delay: number = 1000) => {
 
     return { isActive, start, stop };
 };
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
