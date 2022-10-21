@@ -31,6 +31,74 @@ export const useCustomButtonContext = (initialValue: any) => {
 /**
  * Custom hook for managing complex data operations with caching and error handling
  * @template T - The type of data being managed
+
+// Feat: Implement advanced routing with guards and lazy loading
+import { createBrowserRouter, Navigate, Outlet } from "react-router-dom";
+import { lazy, Suspense } from "react";
+
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Profile = lazy(() => import("./pages/Profile"));
+const Settings = lazy(() => import("./pages/Settings"));
+
+// Route guards
+const RequireAuth = ({ children }: { children: React.ReactNode }) => {
+  const { user, loading } = useAuth();
+  
+  if (loading) {
+    return <LoadingSpinner />;
+  }
+  
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+  
+  return <>{children}</>;
+};
+
+const RequireRole = ({ children, roles }: { children: React.ReactNode; roles: string[] }) => {
+  const { user } = useAuth();
+  
+  if (!user || !roles.includes(user.role)) {
+    return <Navigate to="/unauthorized" replace />;
+  }
+  
+  return <>{children}</>;
+};
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <RequireAuth><Layout /></RequireAuth>,
+    children: [
+      {
+        path: "dashboard",
+        element: (
+          <Suspense fallback={<LoadingSpinner />}>
+            <Dashboard />
+          </Suspense>
+        )
+      },
+      {
+        path: "profile",
+        element: (
+          <Suspense fallback={<LoadingSpinner />}>
+            <Profile />
+          </Suspense>
+        )
+      },
+      {
+        path: "settings",
+        element: (
+          <RequireRole roles={["admin", "manager"]}>
+            <Suspense fallback={<LoadingSpinner />}>
+              <Settings />
+            </Suspense>
+          </RequireRole>
+        )
+      }
+    ]
+  }
+]);
  * @param {string} key - Unique identifier for the data
  * @param {() => Promise<T>} fetcher - Function to fetch the data
  * @param {CacheOptions} options - Configuration options for caching and error handling
