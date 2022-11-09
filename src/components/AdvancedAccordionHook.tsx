@@ -19,6 +19,11 @@ const validationSchema = yup.object().shape({
     .required("Please confirm your password"),
   age: yup.number()
     .min(18, "Must be at least 18 years old")
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
     .max(100, "Age cannot exceed 100")
     .required("Age is required"),
   terms: yup.boolean()
