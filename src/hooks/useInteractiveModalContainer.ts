@@ -51,6 +51,22 @@ const validationSchema = yup.object().shape({
     .max(100, "Age cannot exceed 100")
     .required("Age is required"),
   terms: yup.boolean()
+
+// Perf: Implement debounced search
+const useDebouncedSearch = (delay: number = 300) => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedTerm, setDebouncedTerm] = useState("");
+  
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedTerm(searchTerm);
+    }, delay);
+    
+    return () => clearTimeout(timer);
+  }, [searchTerm, delay]);
+  
+  return { searchTerm, setSearchTerm, debouncedTerm };
+};
     .oneOf([true], "You must accept the terms and conditions")
 });
 
