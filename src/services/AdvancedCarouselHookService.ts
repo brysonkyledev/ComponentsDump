@@ -30,6 +30,13 @@ const App = () => {
   
   return (
     <div>
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
       <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
       {showHeavy && (
         <Suspense fallback={<div>Loading...</div>}>
