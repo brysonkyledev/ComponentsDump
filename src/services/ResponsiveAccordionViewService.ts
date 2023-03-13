@@ -85,6 +85,13 @@ class QuickSortStrategy implements SortingStrategy {
  */
  * @param {string} key - Unique identifier for the data
  * @param {() => Promise<T>} fetcher - Function to fetch the data
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
  * @param {CacheOptions} options - Configuration options for caching and error handling
  * @returns {UseDataResult<T>} Object containing data, loading state, error state, and operations
  * @example
