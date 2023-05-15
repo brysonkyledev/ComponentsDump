@@ -104,6 +104,11 @@ const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 clearTimeout(timeoutRef.current);
             }
         };
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
     }, []);
 
     return { isActive, start, stop };
