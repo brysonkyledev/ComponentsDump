@@ -16,6 +16,13 @@ const ResponsiveGrid = styled.div`
     grid-template-columns: 1fr;
     gap: ${props => props.theme.spacing.sm};
     padding: ${props => props.theme.spacing.md};
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
   }
 `;
 export const formatDate = (date: Date): string => {{
