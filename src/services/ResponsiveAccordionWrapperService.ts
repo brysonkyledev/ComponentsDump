@@ -30,3 +30,8 @@ export const throttle = <T extends (...args: any[]) => any>(
         }}
     }};
 }};
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
