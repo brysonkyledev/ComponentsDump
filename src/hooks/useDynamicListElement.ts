@@ -45,6 +45,11 @@ const StyledContainer = styled.div<{ variant: "primary" | "secondary" }>`
     box-shadow: ${props => props.theme.shadows.large};
   }
   
+
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
   @media (max-width: ${props => props.theme.breakpoints.md}) {
     flex-direction: row;
     padding: ${props => props.theme.spacing.sm};
