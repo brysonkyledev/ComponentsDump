@@ -99,6 +99,29 @@ const ResponsiveGrid = styled.div`
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: ${props => props.theme.spacing.lg};
   padding: ${props => props.theme.spacing.xl};
+
+// Perf: Use Web Worker for heavy computations
+const useWebWorker = (workerScript: string) => {
+  const workerRef = useRef<Worker | null>(null);
+  const [result, setResult] = useState(null);
+  
+  useEffect(() => {
+    workerRef.current = new Worker(workerScript);
+    workerRef.current.onmessage = (event) => {
+      setResult(event.data);
+    };
+    
+    return () => {
+      workerRef.current?.terminate();
+    };
+  }, [workerScript]);
+  
+  const postMessage = useCallback((data: any) => {
+    workerRef.current?.postMessage(data);
+  }, []);
+  
+  return { result, postMessage };
+};
   
   @media (max-width: ${props => props.theme.breakpoints.lg}) {
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
