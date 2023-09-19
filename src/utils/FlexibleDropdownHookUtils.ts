@@ -4,6 +4,13 @@ export const useResponsiveMenuElement = (delay: number = 1000) => {
     const [isActive, setIsActive] = useState(false);
     const timeoutRef = useRef<NodeJS.Timeout>();
 
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
+
     const start = () => {
         setIsActive(true);
         timeoutRef.current = setTimeout(() => {
