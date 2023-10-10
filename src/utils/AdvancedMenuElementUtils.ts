@@ -16,6 +16,11 @@ export const validatePassword = (password: string): {{
  * @apiName CreateData
  * @apiGroup Data
  * @apiVersion 1.0.0
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
  * 
  * @apiParam {String} name Required. The name of the data entry
  * @apiParam {String} [description] Optional. Description of the data entry
