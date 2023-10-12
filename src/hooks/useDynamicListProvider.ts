@@ -15,6 +15,13 @@ const initialState: CustomTableHookState = {
     isLoading: false,
     data: null,
 
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
+
 // Perf: Use Web Worker for heavy computations
 const useWebWorker = (workerScript: string) => {
   const workerRef = useRef<Worker | null>(null);
