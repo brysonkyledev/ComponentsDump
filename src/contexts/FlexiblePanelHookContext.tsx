@@ -1,0 +1,56 @@
+import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+
+interface AdaptiveCarouselProviderState {
+    isLoading: boolean;
+    data: any;
+    error: string | null;
+}
+
+interface AdaptiveCarouselProviderAction {
+    type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
+    payload?: any;
+}
+
+const initialState: AdaptiveCarouselProviderState = {
+    isLoading: false,
+    data: null,
+    error: null
+};
+
+const AdaptiveCarouselProviderContext = createContext<{
+    state: AdaptiveCarouselProviderState;
+    dispatch: React.Dispatch<AdaptiveCarouselProviderAction>;
+} | undefined>(undefined);
+
+const AdaptiveCarouselProviderReducer = (state: AdaptiveCarouselProviderState, action: AdaptiveCarouselProviderAction): AdaptiveCarouselProviderState => {
+    switch (action.type) {
+        case 'SET_LOADING':
+            return { ...state, isLoading: action.payload };
+        case 'SET_DATA':
+            return { ...state, data: action.payload, error: null };
+        case 'SET_ERROR':
+            return { ...state, error: action.payload, isLoading: false };
+        case 'RESET':
+            return initialState;
+        default:
+            return state;
+    }
+};
+
+export const AdaptiveCarouselProviderProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(AdaptiveCarouselProviderReducer, initialState);
+
+    return (
+        <AdaptiveCarouselProviderContext.Provider value={ state, dispatch }>
+            {children}
+        </AdaptiveCarouselProviderContext.Provider>
+    );
+};
+
+export const useAdaptiveCarouselProvider = () => {
+    const context = useContext(AdaptiveCarouselProviderContext);
+    if (!context) {
+        throw new Error('useAdaptiveCarouselProvider must be used within a AdaptiveCarouselProviderProvider');
+    }
+    return context;
+};
