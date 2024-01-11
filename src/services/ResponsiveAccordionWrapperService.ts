@@ -11,6 +11,13 @@ export const debounce = <T extends (...args: any[]) => any>(
     delay: number
 ): ((...args: Parameters<T>) => void) => {{
     let timeoutId: NodeJS.Timeout;
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
     return (...args: Parameters<T>) => {{
         clearTimeout(timeoutId);
         timeoutId = setTimeout(() => func(...args), delay);
