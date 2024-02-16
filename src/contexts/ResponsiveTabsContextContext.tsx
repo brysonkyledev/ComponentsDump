@@ -2,6 +2,11 @@ import { useState, useEffect, useRef } from 'react';
 
 export const useResponsiveAccordionProvider = (delay: number = 1000) => {
     const [isActive, setIsActive] = useState(false);
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
     const timeoutRef = useRef<NodeJS.Timeout>();
 
     const start = () => {
