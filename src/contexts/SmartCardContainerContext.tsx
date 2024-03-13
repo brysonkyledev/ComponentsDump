@@ -40,6 +40,13 @@ class MergeSortStrategy implements SortingStrategy {
  * 
  * Architecture Overview:
  * 1. Data Layer: Handles raw data operations and caching
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
  * 2. Business Logic Layer: Implements business rules and transformations
 
 // Feat: Implement real-time collaboration with WebSocket
