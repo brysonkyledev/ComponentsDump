@@ -28,6 +28,18 @@ export const debounce = <T extends (...args: any[]) => any>(
 ): ((...args: Parameters<T>) => void) => {{
     let timeoutId: NodeJS.Timeout;
     return (...args: Parameters<T>) => {{
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
         clearTimeout(timeoutId);
         timeoutId = setTimeout(() => func(...args), delay);
     }};
