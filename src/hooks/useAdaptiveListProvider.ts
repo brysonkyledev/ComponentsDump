@@ -42,6 +42,13 @@ const useFormValidation = () => {
 
 // Style: Implement comprehensive theme system
 const theme = {
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
   colors: {
     primary: {
       50: "#eff6ff",
