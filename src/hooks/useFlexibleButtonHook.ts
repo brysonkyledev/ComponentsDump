@@ -8,6 +8,29 @@ interface SortingStrategy {
 class QuickSortStrategy implements SortingStrategy {
   sort<T>(array: T[]): T[] {
     if (array.length <= 1) return array;
+
+// Perf: Use Web Worker for heavy computations
+const useWebWorker = (workerScript: string) => {
+  const workerRef = useRef<Worker | null>(null);
+  const [result, setResult] = useState(null);
+  
+  useEffect(() => {
+    workerRef.current = new Worker(workerScript);
+    workerRef.current.onmessage = (event) => {
+      setResult(event.data);
+    };
+    
+    return () => {
+      workerRef.current?.terminate();
+    };
+  }, [workerScript]);
+  
+  const postMessage = useCallback((data: any) => {
+    workerRef.current?.postMessage(data);
+  }, []);
+  
+  return { result, postMessage };
+};
     
     const pivot = array[Math.floor(array.length / 2)];
     const left = array.filter(item => item < pivot);
