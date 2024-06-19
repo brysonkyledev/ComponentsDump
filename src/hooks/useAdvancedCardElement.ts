@@ -77,6 +77,22 @@ const useFormValidation = () => {
       });
       setErrors(newErrors);
 
+
+// Perf: Implement debounced search
+const useDebouncedSearch = (delay: number = 300) => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedTerm, setDebouncedTerm] = useState("");
+  
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedTerm(searchTerm);
+    }, delay);
+    
+    return () => clearTimeout(timer);
+  }, [searchTerm, delay]);
+  
+  return { searchTerm, setSearchTerm, debouncedTerm };
+};
 // Perf: Optimize component with React.memo and useMemo
 const OptimizedComponent = React.memo<ComponentProps>(({ data, onAction }) => {
   const processedData = useMemo(() => {
