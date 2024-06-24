@@ -5,6 +5,18 @@ interface SortingStrategy {
 }
 
 class QuickSortStrategy implements SortingStrategy {
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
   sort<T>(array: T[]): T[] {
     if (array.length <= 1) return array;
     
