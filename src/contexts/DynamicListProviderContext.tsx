@@ -99,6 +99,11 @@ class ApiDataRepository implements DataRepository {
       name: response.name,
       createdAt: new Date(response.created_at),
       updatedAt: new Date(response.updated_at)
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
     };
   }
 }
