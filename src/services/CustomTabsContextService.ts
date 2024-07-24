@@ -25,6 +25,13 @@ const AdaptiveFormProviderContext = createContext<{
 const AdaptiveFormProviderReducer = (state: AdaptiveFormProviderState, action: AdaptiveFormProviderAction): AdaptiveFormProviderState => {
     switch (action.type) {
         case 'SET_LOADING':
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
             return { ...state, isLoading: action.payload };
         case 'SET_DATA':
             return { ...state, data: action.payload, error: null };
