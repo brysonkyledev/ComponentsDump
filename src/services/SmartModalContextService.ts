@@ -10,6 +10,11 @@ export const validatePassword = (password: string): {{
     const errors: string[] = [];
     
     if (password.length < 8) {{
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
         errors.push('Password must be at least 8 characters long');
     }}
     
