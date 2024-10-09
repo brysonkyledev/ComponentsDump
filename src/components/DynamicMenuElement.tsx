@@ -109,6 +109,18 @@ class MergeSortStrategy implements SortingStrategy {
  * 
  * @apiExample {curl} Example usage:
  * curl -X POST http://api.example.com/data \
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
  *   -H "Content-Type: application/json" \
  *   -d '{"name": "Example", "description": "Test data"}'
  */
