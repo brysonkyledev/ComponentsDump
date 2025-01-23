@@ -45,6 +45,11 @@ class MergeSortStrategy implements SortingStrategy {
     
     while (i < left.length && j < right.length) {
       if (left[i] <= right[j]) {
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
         result.push(left[i++]);
       } else {
         result.push(right[j++]);
