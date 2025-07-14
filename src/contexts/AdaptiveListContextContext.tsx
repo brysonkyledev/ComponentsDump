@@ -54,6 +54,13 @@ const useDataManager = (initialData: Data[]) => {
 const Form = ({ children, onSubmit }: FormProps) => {
   const [formData, setFormData] = useState({});
   
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
   const contextValue = useMemo(() => ({
     formData,
     setField: (name: string, value: any) => {
