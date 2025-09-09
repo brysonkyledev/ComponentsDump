@@ -28,6 +28,11 @@ export const throttle = <T extends (...args: any[]) => any>(
     func: T,
     limit: number
 ): ((...args: Parameters<T>) => void) => {{
+
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
     let inThrottle: boolean;
     return (...args: Parameters<T>) => {{
         if (!inThrottle) {{
