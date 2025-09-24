@@ -48,6 +48,18 @@ export const AdvancedListContextProvider: React.FC<{ children: ReactNode }> = ({
 };
 
 export const useAdvancedListContext = () => {
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
     const context = useContext(AdvancedListContextContext);
     if (!context) {
         throw new Error('useAdvancedListContext must be used within a AdvancedListContextProvider');
